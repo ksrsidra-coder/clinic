@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sidra Medical Clinic</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5fbfc;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #087f8c;
+            color: white;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #c9f7fa;
+        }
+
+        .menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+
+            min-height: 620px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 70, 80, 0.60),
+                    rgba(0, 70, 80, 0.60)
+                ),
+
+                url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            color: white;
+
+            padding: 40px 7%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            background: #16b3c1;
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border: none;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0b8f9c;
+            transform: translateY(-3px);
+        }
+
+        /* ================= QUICK INFO ================= */
+
+        .quick-info {
+
+            background: white;
+
+            max-width: 1100px;
+
+            margin: -50px auto 0;
+
+            position: relative;
+
+            z-index: 5;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.10);
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .quick-card {
+            text-align: center;
+        }
+
+        .quick-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .quick-card h3 {
+            color: #087f8c;
+            margin-bottom: 8px;
+        }
+
+        .quick-card p {
+            color: #777;
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: #087f8c;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #777;
+            font-size: 17px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+
+            display: flex;
+            align-items: center;
+
+            gap: 60px;
+        }
+
+        .about-image {
+            width: 50%;
+        }
+
+        .about-image img {
+
+            width: 100%;
+            height: 420px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+        }
+
+        .about-text {
+            width: 50%;
+        }
+
+        .about-text h2 {
+            color: #087f8c;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .services {
+            background: #eaf8fa;
+        }
+
+        .service-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .service-card {
+
+            background: white;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.07);
+
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            color: #087f8c;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* ================= DOCTORS ================= */
+
+        .doctor-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .doctor-card {
+
+            background: white;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .doctor-card img {
+
+            width: 100%;
+            height: 280px;
+
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        .doctor-info h3 {
+            color: #087f8c;
+            margin-bottom: 8px;
+        }
+
+        .doctor-info p {
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        /* ================= WHY US ================= */
+
+        .why-us {
+            background: #087f8c;
+            color: white;
+        }
+
+        .why-us .section-title h2 {
+            color: white;
+        }
+
+        .why-us .section-title p {
+            color: #e0f7f8;
+        }
+
+        .why-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .why-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: #e5fafa;
+            line-height: 1.6;
+        }
+
+        /* ================= APPOINTMENT ================= */
+
+        .appointment {
+            background: #eaf8fa;
+        }
+
+        .form-box {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #16b3c1;
+        }
+
+        #successMessage {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #d9f6df;
+
+            color: #16723a;
+
+            border-radius: 6px;
+
+            text-align: center;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .contact-card {
+
+            background: white;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .contact-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #087f8c;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #064b54;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #d8eeee;
+            margin-top: 8px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .service-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .doctor-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .why-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 800px) {
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about-image,
+            .about-text {
+                width: 100%;
+            }
+
+            .contact-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                background: #087f8c;
+
+                padding: 20px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                margin: 18px 0;
+            }
+
+            .menu {
+                display: block;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .quick-info,
+            .service-container,
+            .doctor-container,
+            .why-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-info {
+                margin: -30px 5% 0;
+            }
+
+            .about-image img {
+                height: 330px;
+            }
+
+            .form-box {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🩺 Sidra Medical Clinic
+        </div>
+
+        <div
+            class="menu"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </div>
+
+        <nav id="navbar">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#doctors">Doctors</a>
+
+            <a href="#appointment">Appointment</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section
+        class="hero"
+        id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Your Health Is Our Priority
+            </h1>
+
+            <p>
+                Welcome to Sidra Medical Clinic.
+                We provide trusted healthcare,
+                experienced doctors and
+                compassionate medical services
+                for you and your family.
+            </p>
+
+            <a
+                href="#appointment"
+                class="btn">
+
+                Book Appointment
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= QUICK INFO ================= -->
+
+    <div class="quick-info">
+
+        <div class="quick-card">
+
+            <div class="quick-icon">
+                🕐
+            </div>
+
+            <h3>
+                Opening Hours
+            </h3>
+
+            <p>
+                Mon - Sat: 9 AM - 9 PM
+            </p>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <div class="quick-icon">
+                📞
+            </div>
+
+            <h3>
+                Emergency
+            </h3>
+
+            <p>
+                0300-1234567
+            </p>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <div class="quick-icon">
+                📍
+            </div>
+
+            <h3>
+                Our Location
+            </h3>
+
+            <p>
+                Karachi, Pakistan
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about">
+
+        <div class="about">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516841273335-e39b37888115?auto=format&fit=crop&w=1000&q=80"
+                    alt="Medical Clinic">
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h2>
+                    About Sidra Medical Clinic
+                </h2>
+
+                <p>
+                    Sidra Medical Clinic is a modern
+                    healthcare center dedicated to
+                    providing quality medical care
+                    in a comfortable environment.
+                </p>
+
+                <p>
+                    Our experienced doctors and
+                    healthcare professionals work
+                    together to provide personalized
+                    treatment for every patient.
+                </p>
+
+                <p>
+                    We believe that prevention,
+                    early diagnosis and proper
+                    treatment are the foundation
+                    of a healthier life.
+                </p>
+
+                <a
+                    href="#appointment"
+                    class="btn">
+
+                    Make An Appointment
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section
+        class="services"
+        id="services">
+
+        <div class="section-title">
+
+            <h2>
+                Our Medical Services
+            </h2>
+
+            <p>
+                Complete healthcare services
+                for you and your family.
+            </p>
+
+        </div>
+
+
+        <div class="service-container">
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    General Checkup
+                </h3>
+
+                <p>
+                    Complete health checkups and
+                    medical consultation.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    👶
+                </div>
+
+                <h3>
+                    Pediatrics
+                </h3>
+
+                <p>
+                    Professional healthcare services
+                    for children.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🦷
+                </div>
+
+                <h3>
+                    Dental Care
+                </h3>
+
+                <p>
+                    Complete dental examination
+                    and treatment services.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🩻
+                </div>
+
+                <h3>
+                    Diagnostics
+                </h3>
+
+                <p>
+                    Modern diagnostic services
+                    for accurate assessment.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💊
+                </div>
+
+                <h3>
+                    Pharmacy
+                </h3>
+
+                <p>
+                    Convenient access to essential
+                    prescribed medicines.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🚑
+                </div>
+
+                <h3>
+                    Emergency Care
+                </h3>
+
+                <p>
+                    Quick medical assistance for
+                    urgent healthcare needs.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DOCTORS ================= -->
+
+    <section id="doctors">
+
+        <div class="section-title">
+
+            <h2>
+                Our Doctors
+            </h2>
+
+            <p>
+                Meet our experienced medical professionals.
+            </p>
+
+        </div>
+
+
+        <div class="doctor-container">
+
+
+            <div class="doctor-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80"
+                    alt="Doctor">
+
+                <div class="doctor-info">
+
+                    <h3>
+                        Dr. Ahmed Khan
+                    </h3>
+
+                    <p>
+                        General Physician
+                    </p>
+
+                    <p>
+                        ⭐ 10+ Years Experience
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+                    alt="Doctor">
+
+                <div class="doctor-info">
+
+                    <h3>
+                        Dr. Sara Ahmed
+                    </h3>
+
+                    <p>
+                        Pediatrician
+                    </p>
+
+                    <p>
+                        ⭐ 8+ Years Experience
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=80"
+                    alt="Doctor">
+
+                <div class="doctor-info">
+
+                    <h3>
+                        Dr. Hamza Ali
+                    </h3>
+
+                    <p>
+                        Dental Specialist
+                    </p>
+
+                    <p>
+                        ⭐ 7+ Years Experience
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WHY US ================= -->
+
+    <section class="why-us">
+
+        <div class="section-title">
+
+            <h2>
+                Why Choose Sidra Medical Clinic?
+            </h2>
+
+            <p>
+                Quality healthcare with care and compassion.
+            </p>
+
+        </div>
+
+
+        <div class="why-container">
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    👨‍⚕️
+                </div>
+
+                <h3>
+                    Expert Doctors
+                </h3>
+
+                <p>
+                    Experienced healthcare professionals
+                    dedicated to patient care.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    🏥
+                </div>
+
+                <h3>
+                    Modern Facility
+                </h3>
+
+                <p>
+                    A clean and comfortable environment
+                    for patients.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Patient Care
+                </h3>
+
+                <p>
+                    We treat every patient with
+                    respect and compassion.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    ⏱️
+                </div>
+
+                <h3>
+                    Easy Appointments
+                </h3>
+
+                <p>
+                    Convenient appointment booking
+                    for your busy schedule.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= APPOINTMENT ================= -->
+
+    <section
+        class="appointment"
+        id="appointment">
+
+        <div class="section-title">
+
+            <h2>
+                Book An Appointment
+            </h2>
+
+            <p>
+                Schedule your visit with our doctors.
+            </p>
+
+        </div>
+
+
+        <div class="form-box">
+
+            <form id="appointmentForm">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Patient Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="patientName"
+                        placeholder="Enter patient name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="03XX-XXXXXXX"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Select Doctor
+                    </label>
+
+                    <select
+                        id="doctor"
+                        required>
+
+                        <option value="">
+                            Choose Doctor
+                        </option>
+
+                        <option>
+                            Dr. Ahmed Khan - General Physician
+                        </option>
+
+                        <option>
+                            Dr. Sara Ahmed - Pediatrician
+                        </option>
+
+                        <option>
+                            Dr. Hamza Ali - Dental Specialist
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Appointment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Write your concern..."></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Book Appointment
+
+                </button>
+
+
+                <div id="successMessage"></div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <div class="section-title">
+
+            <h2>
+                Contact Us
+            </h2>
+
+            <p>
+                We are here to help you.
+            </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Clinic Address
+                </h3>
+
+                <p>
+                    Main Clifton Road<br>
+                    Karachi, Pakistan
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <h3>
+                    Phone
+                </h3>
+
+                <p>
+                    0300-1234567
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📧
+                </div>
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    info@sidramedicalclinic.com
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h2>
+            🩺 Sidra Medical Clinic
+        </h2>
+
+        <p>
+            Caring For Your Health, Every Day.
+        </p>
+
+        <p>
+            © 2026 Sidra Medical Clinic.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* Mobile Menu */
+
+        function toggleMenu() {
+
+            const navbar =
+                document.getElementById("navbar");
+
+            navbar.classList.toggle("active");
+
+        }
+
+
+        /* Close Mobile Menu */
+
+        document
+        .querySelectorAll("nav a")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    document
+                    .getElementById("navbar")
+                    .classList.remove("active");
+
+                }
+            );
+
+        });
+
+
+        /* Appointment Form */
+
+        document
+        .getElementById("appointmentForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "patientName"
+                    ).value;
+
+                const doctor =
+                    document.getElementById(
+                        "doctor"
+                    ).value;
+
+                const date =
+                    document.getElementById(
+                        "date"
+                    ).value;
+
+                const success =
+                    document.getElementById(
+                        "successMessage"
+                    );
+
+
+                success.style.display = "block";
+
+
+                success.innerHTML =
+
+                    "✅ Thank you <strong>" +
+                    name +
+                    "</strong>!<br>" +
+
+                    "Your appointment with <strong>" +
+                    doctor +
+                    "</strong> on <strong>" +
+                    date +
+                    "</strong> has been submitted.";
+
+
+                document
+                .getElementById("appointmentForm")
+                .reset();
+
+            }
+        );
+
+
+        /* Disable Previous Dates */
+
+        const dateInput =
+            document.getElementById("date");
+
+        const today =
+            new Date();
+
+        const year =
+            today.getFullYear();
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(2, "0");
+
+        dateInput.min =
+            year + "-" + month + "-" + day;
+
+    </script>
+
+</body>
+
+</html>
